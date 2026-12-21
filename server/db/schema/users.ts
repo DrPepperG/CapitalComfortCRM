@@ -1,3 +1,4 @@
+import { sql } from 'drizzle-orm'
 import { pgTable, timestamp, uuid, varchar } from 'drizzle-orm/pg-core'
 
 // #region Declaration central
@@ -7,7 +8,7 @@ export type NewUser = typeof users.$inferInsert
 // #endregion
 
 export const users = pgTable('users', {
-    id: uuid('id').defaultRandom().primaryKey(),
+    id: uuid('id').primaryKey().default(sql`uuidv7()`),
     email: varchar('email', { length: 256 }),
     createdAt: timestamp('created_at').defaultNow().notNull()
 })

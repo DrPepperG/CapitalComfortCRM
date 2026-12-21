@@ -1,13 +1,14 @@
 import { pgTable, primaryKey, uuid, varchar } from 'drizzle-orm/pg-core'
 import { users } from './users'
+import { sql } from 'drizzle-orm'
 
 export const roles = pgTable('roles', {
-    id: uuid('id').defaultRandom().primaryKey(),
+    id: uuid('id').primaryKey().default(sql`uuidv7()`),
     name: varchar('name', { length: 256 }).notNull().unique()
 })
 
 export const permissions = pgTable('permissions', {
-    id: uuid('id').defaultRandom().primaryKey(),
+    id: uuid('id').primaryKey().default(sql`uuidv7()`),
     name: varchar('name', { length: 256 }).notNull().unique()
 })
 
