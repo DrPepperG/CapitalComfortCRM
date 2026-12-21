@@ -1,10 +1,11 @@
 // @ts-check
-import withNuxt from './.nuxt/eslint.config.mjs';
+import withNuxt from './.nuxt/eslint.config.mjs'
 
-export default withNuxt({
+export default withNuxt(
+  {
     rules: {
-        '@stylistic/indent': ['error', 4],
-        '@stylistic/semi': ['error', 'always'],
-        '@typescript-eslint/no-unused-vars': 'off'
+      'vue/no-multiple-template-root': 'off',
+      'vue/max-attributes-per-line': ['error', { singleline: 3 }]
     }
-});
+  }
+)

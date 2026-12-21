@@ -1,71 +1,47 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-    modules: [
-        '@nuxt/eslint',
-        '@nuxt/ui',
-        '@nuxt/a11y',
-        '@nuxt/image'
-    ],
+  modules: [
+    '@nuxt/eslint',
+    '@nuxt/ui',
+    '@vueuse/nuxt',
+    '@nuxt/hints',
+    '@nuxt/image',
+    '@nuxt/scripts',
+    '@nuxtjs/i18n',
+    '@nuxtjs/seo',
+    '@nuxthub/core'
+  ],
 
-    devtools: {
-        enabled: true,
+  devtools: {
+    enabled: true
+  },
 
-        timeline: {
-            enabled: true
-        }
-    },
+  css: ['~/assets/css/main.css'],
 
-    css: ['~/assets/css/main.css'],
-
-    routeRules: {
-        '/': { prerender: true }
-    },
-
-    compatibilityDate: '2026-06-30',
-
-    nitro: {
-        runtimeConfig: {
-            app: {
-                key: '',
-                url: ''
-            },
-
-            debug: false,
-
-            db: {
-                name: '',
-                user: '',
-                pass: '',
-                host: '',
-                ssl: false,
-                port: 5432
-            },
-
-            redis: {
-                host: '',
-                port: 6379
-            },
-
-            storage: {
-                cache: {
-                    driver: 'redis'
-                }
-            }
-        }
-    },
-
+  ui: {
     eslint: {
-        config: {
-            stylistic: {
-                commaDangle: 'never',
-                braceStyle: '1tbs'
-            }
-        }
-    },
-
-    icon: {
-        clientBundle: {
-            scan: true
-        }
+      rules: {
+        'no-unknown-classes': 'error',
+        'no-conflicting-classes': 'error',
+        'no-palette-colors': 'error'
+      }
     }
-});
+  },
+
+  routeRules: {
+    '/api/**': {
+      cors: true
+    }
+  },
+
+  compatibilityDate: '2026-06-30',
+
+  eslint: {
+    config: {
+      stylistic: {
+        commaDangle: 'never',
+        braceStyle: '1tbs'
+      }
+    }
+  }
+})
