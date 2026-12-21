@@ -15,4 +15,16 @@
   --color-green-800: #016538;
   --color-green-900: #0A5331;
   --color-green-950: #052E16;
+
+  --color-orange-50: oklch(0.98 0.01 48.13);
+  --color-orange-100: oklch(0.95 0.03 48.13);
+  --color-orange-200: oklch(0.89 0.06 48.13);
+  --color-orange-300: oklch(0.83 0.1 48.13);
+  --color-orange-400: oklch(0.76 0.14 48.13);
+  --color-orange-500: oklch(0.696 0.183 48.125);
+  --color-orange-600: oklch(0.61 0.16 48.13);
+  --color-orange-700: oklch(0.52 0.14 48.13);
+  --color-orange-800: oklch(0.46 0.12 48.13);
+  --color-orange-900: oklch(0.34 0.09 48.13);
+  --color-orange-950: oklch(0.25 0.06 48.13);
 }
