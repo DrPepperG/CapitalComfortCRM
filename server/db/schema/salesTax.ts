@@ -11,6 +11,10 @@ export const salesTax = pgTable('sales_tax', {
     type: varchar('type', { length: 255 }).default('county').notNull(),
 
     parentRate: uuid('parent_rate'),
+    version: integer('version').default(1).notNull(),
     createdAt: timestamp('created_at').defaultNow().notNull(),
-    version: integer('version').default(1).notNull()
+    updatedAt: timestamp('updated_at')
+        .defaultNow()
+        .$onUpdate(() => new Date())
+        .notNull()
 })

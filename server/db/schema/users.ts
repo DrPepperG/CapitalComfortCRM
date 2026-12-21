@@ -10,5 +10,9 @@ export type NewUser = typeof users.$inferInsert
 export const users = pgTable('users', {
     id: uuid('id').primaryKey().default(sql`uuidv7()`),
     email: varchar('email', { length: 256 }),
-    createdAt: timestamp('created_at').defaultNow().notNull()
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+        .defaultNow()
+        .$onUpdate(() => new Date())
+        .notNull()
 })
