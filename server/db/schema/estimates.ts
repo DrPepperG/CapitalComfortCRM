@@ -14,7 +14,6 @@ export const estimates = pgTable('estimates', {
     version: integer('version').default(1).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
     expiresAt: timestamp('expires_at', { withTimezone: true })
-        .notNull()
         .default(sql`now() + interval '1 month'`),
     updatedAt: timestamp('updated_at', { withTimezone: true })
         .defaultNow()
