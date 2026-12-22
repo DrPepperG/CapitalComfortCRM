@@ -23,8 +23,8 @@ export const contacts = pgTable('contacts', {
     type: varchar('type', { length: 255 }).default('individual').notNull(),
     parentId: uuid('parent_id'),
     version: integer('version').default(1).notNull(),
-    createdAt: timestamp('created_at').defaultNow().notNull(),
-    updatedAt: timestamp('updated_at')
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
         .defaultNow()
         .$onUpdate(() => new Date())
         .notNull()
