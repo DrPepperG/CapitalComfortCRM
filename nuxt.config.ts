@@ -8,8 +8,7 @@ export default defineNuxtConfig({
         '@nuxt/image',
         '@nuxt/scripts',
         '@nuxtjs/i18n',
-        '@nuxtjs/seo',
-        '@nuxthub/core'
+        '@nuxtjs/seo'
     ],
 
     devtools: {
@@ -28,6 +27,12 @@ export default defineNuxtConfig({
         }
     },
 
+    runtimeConfig: {
+        database: {
+            url: ''
+        }
+    },
+
     buildDir: '.nuxt',
 
     routeRules: {
@@ -38,8 +43,12 @@ export default defineNuxtConfig({
 
     compatibilityDate: '2026-06-30',
 
-    hub: {
-        db: 'postgresql'
+    typescript: {
+        tsConfig: {
+            compilerOptions: {
+                types: ['node']
+            }
+        }
     },
 
     eslint: {
