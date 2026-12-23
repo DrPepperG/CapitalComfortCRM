@@ -3,9 +3,9 @@ import { relations } from '../db/relations'
 import type { PgSelect } from 'drizzle-orm/pg-core'
 
 export async function useDatabase() {
-    const { db } = useRuntimeConfig()
+    const { database } = useRuntimeConfig()
 
-    const dbClient = drizzle(`postgresql://${db.user}:${db.pass}@${db.host}:${db.port}/${db.name}`, { relations })
+    const dbClient = drizzle(database.url, { relations })
 
     return dbClient
 }
